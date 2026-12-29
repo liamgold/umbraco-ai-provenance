@@ -196,7 +196,8 @@ These findings come from the move to Umbraco 19, on 29 Dec 2026. The sources are
 - **Packages.** `Umbraco.Cms.Tests.Integration` 19.0.0 needs `Microsoft.NET.Test.Sdk` 18.11.1 or later.
 - **Upgrade.** The test site's Umbraco 18 database upgraded unattended. The package's tables and marks needed no migration. uSync 19 writes to `uSync/v19`.
 - **Tests.** All 85 automated tests pass. Marking a property, the Info view list and removing a mark work in the Umbraco 19 backoffice.
-- **Not tested on 19:** a Copilot run with a real model, and a clean install of the packed package.
+- **Clean install.** Both packages were packed and installed from a local feed into a new Umbraco 19.0.0 site. The package migration ran, the OpenAPI document appeared, and the backoffice files were served. The site resolved `Microsoft.AspNetCore.OpenApi` 11.0.1, the version the package references.
+- **Not tested on 19:** a Copilot run with a real model.
 
 ## Community feedback
 
