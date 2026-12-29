@@ -168,6 +168,21 @@ These would make automatic marking reliable. They are the basis for an issue on 
 - **Umbraco.AI.Core on its own.** A site with only `Umbraco.AI.Core` installed fails to start. Umbraco finds Core's property value converters, but their services, such as `IAIContextService`, are only registered by the full `Umbraco.AI` package. The add-on therefore depends on `Umbraco.AI`.
 - **Section access.** The Umbraco.AI management API requires the AI section in the access token's allowed-applications claim. Umbraco.AI adds the section to the Admin group on install, but users signed in before that get 403 until they sign out and in again.
 
+## Umbraco 18
+
+These findings come from the move to Umbraco 18, on 29 Dec 2026. The sources are Umbraco-CMS at the `release-18.4.0` tag and the test site on Umbraco 18.4.0 with Umbraco.AI 18.11.0.
+
+- **OpenAPI documents.** Umbraco 18 generates them with `Microsoft.AspNetCore.OpenApi`. Umbraco 17 uses Swashbuckle. A package registers its document with `builder.AddBackOfficeOpenApiDocument(name, ...)` ([`UmbracoBuilderOpenApiExtensions.cs`](https://github.com/umbraco/Umbraco-CMS/blob/release-18.4.0/src/Umbraco.Cms.Api.Common/OpenApi/UmbracoBuilderOpenApiExtensions.cs), [`BackOfficeOpenApiDocumentBuilder.cs`](https://github.com/umbraco/Umbraco-CMS/blob/release-18.4.0/src/Umbraco.Cms.Api.Common/OpenApi/BackOfficeOpenApiDocumentBuilder.cs)). Umbraco's extension template shows the pattern ([`UmbracoExtensionApiComposer.cs`](https://github.com/umbraco/Umbraco-CMS/blob/release-18.4.0/templates/UmbracoExtension/Composers/UmbracoExtensionApiComposer.cs)).
+- **What the builder replaces.** `WithBackOfficeAuthentication()` replaces the security requirements filter. The builder adds Umbraco's operation ID transformer itself, so the package's own operation ID handler is gone. The operation IDs did not change: `GetConfiguration`, `GetDocumentByIdMarks` and `PutDocumentByIdMarks`.
+- **Controllers.** `[MapToApi]`, `[JsonOptionsName]` and `[BackOfficeRoute]` work as before. The builder includes an action in the document when its `[MapToApi]` name matches, without regard to case. The controllers did not change.
+- **Document URL.** The document moved from `/umbraco/swagger/<name>/swagger.json` to `/umbraco/openapi/<name>.json`. It is now OpenAPI 3.1.1.
+- **Generated client.** The regenerated TypeScript client differs in small ways. A 404 response is typed as `ProblemDetails`, and the request body of the set-mark operation is required.
+- **Packages.** The package references `Microsoft.AspNetCore.OpenApi` 10.0.14 directly, the version Umbraco 18.4.0 resolves, as the template does. `Umbraco.Cms.Tests.Integration` 18.4.0 needs `Microsoft.NET.Test.Sdk` 18.11.0 or later.
+- **Upgrade.** The test site's Umbraco 17 database upgraded unattended. The package's tables and marks needed no migration.
+- **uSync.** uSync 18 writes the test site's schema to `uSync/v18`, where uSync 17 used `uSync/v17`.
+- **Tests.** All 85 automated tests pass without changes. Marking a property, the Info view list and removing a mark work in the Umbraco 18 backoffice.
+- **Not tested on 18:** a Copilot run with a real model. The integration tests simulate the agent run.
+
 ## Community feedback
 
 - **Umbraco builder day call, 13 Nov 2026.** The idea was discussed on the call, and the feedback was positive.
