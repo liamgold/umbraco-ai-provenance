@@ -4,8 +4,6 @@ This guide explains which branch holds which Umbraco version, how a change reach
 
 The package follows the model that Umbraco CMS uses: one branch per supported Umbraco version, and changes merge **up** from the oldest version to the newest.
 
-> Umbraco 19 support is in progress ([#9](https://github.com/liamgold/umbraco-ai-provenance/issues/9)). Until that work is merged, `main` holds the Umbraco 17 code.
-
 ## Branches
 
 | Branch | Umbraco version | Package versions | Receives |
@@ -64,10 +62,12 @@ Most conflicts are in files that differ between versions on purpose. In those fi
 | File or folder | Keep |
 |---|---|
 | `src/Directory.Packages.props` | The target's Umbraco and Umbraco.AI versions |
+| `TargetFramework` in the project files, and `dotnet-version` in `.github/workflows/` | The target's .NET version. Umbraco 19 needs .NET 11, and Umbraco 17 and 18 use .NET 10 |
 | `src/Umbraco.Community.AIProvenance/Api/` | The target's Management API code. Port the incoming change to it |
 | `src/Umbraco.Community.AIProvenance.TestSite` | The target's Umbraco version and settings |
 | `src/Umbraco.Community.AIProvenance/Client/package.json`, `package-lock.json` and `src/api/` | The target's `@umbraco-cms/backoffice` version and generated client. Regenerate the client if the API changed |
-| The test site's `uSync/vN` folder | The target's folder. uSync names it after the Umbraco version, so apply a schema change from `uSync/v17` to `uSync/v18` by hand |
+| The test site's `uSync/vN` folder | The target's folder. uSync names it after the Umbraco version, so apply a schema change from the source's folder to the target's by hand |
+| `tests/Umbraco.Community.AIProvenance.Tests/TestAssemblySetup.cs` | The target's content root setting. Umbraco 19 names it after the test assembly |
 | `AGENTS.md`, `docs/design.md` (Umbraco versions) and `docs/discovery.md` | The target's Umbraco.AI branch, versions and findings |
 | The supported versions in `.github/README.md` and `docs/README_nuget*.md` | The target's versions |
 

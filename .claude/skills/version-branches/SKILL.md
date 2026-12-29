@@ -13,12 +13,22 @@ description: Work with this repository's Umbraco version branches (v17/main, v18
 - Never merge a pull request unless the user asks in this conversation.
 - Never publish a GitHub release. Publishing sends packages to NuGet, and a NuGet version cannot be replaced. Create a draft, and the user publishes it.
 - Never merge a newer version branch into an older one.
+- Stop at the first git command that fails. Do not run the next step on whatever branch is checked out.
 
 ## Start
 
 1. Run `git fetch origin --tags`.
 2. Read the Branches table in `docs/branching.md` for the current branches and the merge-up order.
 3. Check that each branch in the table exists on `origin`. If one is missing, say so and stop.
+4. Check that `git status` shows no changes. A build can leave changed files, and they block a branch switch. Show the user any change you did not make before discarding it.
+
+## Open a pull request
+
+This applies to every pull request the skill opens.
+
+1. Check the current branch is the one you mean to send: `git branch --show-current`.
+2. Name both ends: `gh pr create --head <work branch> --base <version branch>`. Without `--head`, the pull request comes from whatever branch is checked out.
+3. Read the pull request back: `gh pr view <number> --json headRefName,baseRefName`. If the head is `main` or a `vN/main` branch, and the base is an older version, close the pull request at once and tell the user.
 
 ## Choose the branch for a change
 
@@ -37,7 +47,7 @@ Do one step of the order at a time, oldest first.
    - `AGENTS.md` still names the target's Umbraco.AI branch.
    - The READMEs still show the target's supported versions.
 6. Run `npm run build` in `src/Umbraco.Community.AIProvenance/Client`, then `dotnet test` from `src`. Fix failures on the merge branch.
-7. Push, and open a pull request into the target titled `Merge <source> into <target>`. List the merged pull requests and each conflict with its resolution in the description. State that it needs **Create a merge commit**.
+7. Push, and open a pull request into the target titled `Merge <source> into <target>`, as "Open a pull request" describes. List the merged pull requests and each conflict with its resolution in the description. State that it needs **Create a merge commit**.
 8. When the user asks for the merge, use `gh pr merge <number> --merge`. Never use `--squash` or `--rebase` for a merge-up.
 9. Offer the next step of the order.
 
