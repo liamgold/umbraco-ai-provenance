@@ -17,6 +17,6 @@ To mark Umbraco.AI agents' changes automatically, also install [`Umbraco.Communi
 
 The package does not detect AI, and it does not make a site compliant with the EU AI Act. It records what editors mark and what Umbraco.AI agents write.
 
-Requires Umbraco 17.8.1 or later.
+Requires Umbraco 19.0.0 or later. For Umbraco 17 or 18, install version 17.x or 18.x.
 
 Read the [full documentation on GitHub](https://github.com/liamgold/umbraco-ai-provenance#readme).
