@@ -28,6 +28,17 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
 
+      # Each Umbraco version has its own branch, and a release targets main unless it is changed. This stops a tag
+      # for one Umbraco version, such as v17.1.1, from publishing the code of another version. See docs/branching.md.
+      - name: Check the tag matches the branch's Umbraco version
+        run: |
+          UMBRACO_MAJOR=$(sed -n 's/.*Include="Umbraco\.Cms" Version="\[\{0,1\}\([0-9]\{1,\}\)\..*/\1/p' src/Directory.Packages.props)
+          TAG_MAJOR="${VERSION%%.*}"
+          if [ -z "$UMBRACO_MAJOR" ] || [ "$TAG_MAJOR" != "$UMBRACO_MAJOR" ]; then
+            echo "::error::The tag $VERSION does not match Umbraco '$UMBRACO_MAJOR' in src/Directory.Packages.props. Set the release's target to the branch for Umbraco $TAG_MAJOR."
+            exit 1
+          fi
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:

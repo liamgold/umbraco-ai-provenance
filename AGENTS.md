@@ -8,5 +8,6 @@ Umbraco 17 package that records AI involvement in content, per property. `docs/d
 - Use Umbraco.AI's `v17/main` branch and the Umbraco 17 docs. The default branch and docs.umbraco.com show newer versions.
 - Write all code from scratch. Don't copy code, samples or API names from the products under Prior art in `docs/design.md`.
 - Only the `Umbraco.Community.AIProvenance.UmbracoAI` add-on (Phase 4) references Umbraco.AI. The main package must work without it.
+- Each supported Umbraco version has its own branch. Follow `docs/branching.md` for branches, merge-ups and releases, and use the `version-branches` skill for them.
 - Keep Management API code in one folder. Umbraco 18 breaks it, and that folder is what changes for the 18 build.
 - After a change in `Client/`, run `npm run build` there. The test site serves the built files from `wwwroot`, so unbuilt changes don't show.
