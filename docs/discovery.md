@@ -185,6 +185,19 @@ These findings come from the move to Umbraco 18, on 29 Dec 2026. The sources are
 - **The Copilot's `set_value` tool.** Its definition is the same on Umbraco.AI's `v17/main` and `v18/main` branches ([`manifests.ts`](https://github.com/umbraco/Umbraco.AI/blob/v18/main/Umbraco.AI.Agent.Copilot/src/Umbraco.AI.Agent.Copilot/Client/src/copilot/tools/entity/manifests.ts), [`set-value.api.ts`](https://github.com/umbraco/Umbraco.AI/blob/v18/main/Umbraco.AI.Agent.Copilot/src/Umbraco.AI.Agent.Copilot/Client/src/copilot/tools/entity/set-value.api.ts), compared on 29 Dec 2026). The tool name and the `path`, `value`, `culture` and `segment` arguments that the add-on reads did not change.
 - **Not tested on 18:** a Copilot run with a real model. The integration tests simulate the agent run.
 
+## Umbraco 19
+
+These findings come from the move to Umbraco 19, on 29 Dec 2026. The sources are Umbraco-CMS at the `release-19.0.0` tag and the test site on Umbraco 19.0.0 with Umbraco.AI 19.2.0.
+
+- **.NET 11.** Umbraco 19 targets `net11.0`, so every project and both workflows moved to .NET 11.
+- **No package code changes.** The package and the add-on build against Umbraco 19 without changes to their code. The OpenAPI registration from Umbraco 18 works as it is. `Microsoft.AspNetCore.OpenApi` is 11.0.1, the version Umbraco 19.0.0 resolves.
+- **Generated client.** Regenerating the TypeScript client from the Umbraco 19 document changes only the trailing slash of the default base URL.
+- **Test server content root.** Umbraco 19 creates its HTTP test server's `WebApplicationFactory` for the test fixture's own type, where Umbraco 17 and 18 use Umbraco's test assembly ([`UmbracoTestServerTestBase.cs`](https://github.com/umbraco/Umbraco-CMS/blob/release-19.0.0/tests/Umbraco.Tests.Integration/TestServerTest/UmbracoTestServerTestBase.cs)). The content root setting is named after that assembly, so `TestAssemblySetup` now sets `ASPNETCORE_TEST_CONTENTROOT_UMBRACO_COMMUNITY_AIPROVENANCE_TESTS`. Without it, the 21 HTTP tests fail with "Solution root could not be located".
+- **Packages.** `Umbraco.Cms.Tests.Integration` 19.0.0 needs `Microsoft.NET.Test.Sdk` 18.11.1 or later.
+- **Upgrade.** The test site's Umbraco 18 database upgraded unattended. The package's tables and marks needed no migration. uSync 19 writes to `uSync/v19`.
+- **Tests.** All 85 automated tests pass. Marking a property, the Info view list and removing a mark work in the Umbraco 19 backoffice.
+- **Not tested on 19:** a Copilot run with a real model, and a clean install of the packed package.
+
 ## Community feedback
 
 - **Umbraco builder day call, 13 Nov 2026.** The idea was discussed on the call, and the feedback was positive.

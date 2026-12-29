@@ -20,7 +20,12 @@ public sealed class TestAssemblySetup
     {
         // Umbraco's HTTP test server (WebApplicationFactory) looks for its content root next to a solution file,
         // which only works in Umbraco's own repository. This variable points it at the test output folder instead.
-        Environment.SetEnvironmentVariable("ASPNETCORE_TEST_CONTENTROOT_UMBRACO_TESTS_INTEGRATION", AppContext.BaseDirectory);
+        // Umbraco 19 creates the factory for the test fixture's own type, so the variable is named after this assembly.
+        // Umbraco 17 and 18 create it for Umbraco's test assembly, and use UMBRACO_TESTS_INTEGRATION.
+        string assemblyName = typeof(TestAssemblySetup).Assembly.GetName().Name!;
+        Environment.SetEnvironmentVariable(
+            $"ASPNETCORE_TEST_CONTENTROOT_{assemblyName.ToUpperInvariant().Replace('.', '_')}",
+            AppContext.BaseDirectory);
 
         _umbracoSetup.SetUp();
     }
