@@ -36,11 +36,11 @@
     <PackageReference Include="Umbraco.Cms.Api.Management" />
     <PackageReference Include="Umbraco.Cms.Api.Delivery" />
     <!--
-      A direct reference, as in Umbraco's extension template. The composer uses Swashbuckle and OpenApi types.
-      Without this reference, NuGet can resolve a different Swashbuckle version from the site's, and the clashing
-      Microsoft.OpenApi versions stop the package's Swagger document appearing.
+      A direct reference, as in Umbraco's extension template. The composer uses Microsoft.AspNetCore.OpenApi types.
+      Without this reference, NuGet can resolve a different version from the site's, and the clashing
+      Microsoft.OpenApi versions stop the package's OpenAPI document appearing.
     -->
-    <PackageReference Include="Swashbuckle.AspNetCore" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
   </ItemGroup>
 
   <ItemGroup>

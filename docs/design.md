@@ -165,9 +165,11 @@ The setting `AIProvenance:DeliveryApiEnabled` turns the endpoints off. Propertie
 
 ## Umbraco versions
 
-The first release targets Umbraco 17, the current Long Term Support (LTS) version. Both packages support Umbraco 17.8.1 and later, the version they are tested on. The add-on also needs Umbraco.AI 17.8 or later. Both NuGet dependencies stop below Umbraco 18, so NuGet does not install them on sites that they do not support.
+The first release targeted Umbraco 17, the current Long Term Support (LTS) version. Each supported Umbraco version has its own major version of the package and its own branch. See [branching.md](branching.md).
 
-Umbraco 18 changed how the Management API generates its OpenAPI documents. Packages with their own Management API endpoints need a separate build for 18 and later. Support for 18 and later comes after the 17 release, as a separate major version of the package.
+This branch is the Umbraco 18 build. Both packages support Umbraco 18.4.0 and later, the version they are tested on. The add-on also needs Umbraco.AI 18.11 or later. Both NuGet dependencies stop below Umbraco 19, so NuGet does not install them on sites that they do not support.
+
+Umbraco 18 changed how the Management API generates its OpenAPI documents. Packages with their own Management API endpoints need a separate build for 18 and later.
 
 ## Prior art
 

@@ -13,7 +13,7 @@ This guide explains how to run, test and change the package locally.
 |---|---|
 | `src/Umbraco.Community.AIProvenance` | The package: C#, migrations, API, tag helper |
 | `src/Umbraco.Community.AIProvenance/Client` | The backoffice extension (TypeScript, Lit, Vite) |
-| `src/Umbraco.Community.AIProvenance.TestSite` | An Umbraco 17 site for local testing |
+| `src/Umbraco.Community.AIProvenance.TestSite` | An Umbraco 18 site for local testing |
 | `src/Directory.Packages.props` | Package versions for the whole solution |
 | `tests/` | Automated tests (from Phase 1 of the [roadmap](roadmap.md)) |
 | `docs/` | Design, roadmap, discovery notes and this guide |
@@ -71,7 +71,7 @@ The test site uses [uSync](https://marketplace.umbraco.com/package/usync). It sa
 - **The NuGet package:** before a release, check the package itself, because a project reference cannot show a missing file:
   1. Pack it to a local folder: `dotnet pack -c Release /p:Version=0.0.1 -o c:\nuget.local`
   2. Add the folder as a NuGet source: `dotnet nuget add source c:\nuget.local`
-  3. Install the package into a clean Umbraco 17 site and test it there.
+  3. Install the package into a clean Umbraco 18 site and test it there.
 
 ## Test automatic marking with a real model
 
@@ -97,10 +97,10 @@ Each supported Umbraco version has its own branch, and changes merge up from the
 
 - `main` holds the newest supported Umbraco version. Each older supported version has a `vN/main` branch, such as `v17/main`. This includes short-term versions such as Umbraco 18.
 - Package versions follow the Umbraco version: `17.x` supports Umbraco 17, `18.x` supports Umbraco 18.
-- Each branch limits its Umbraco dependency to its own version, for example `[17.8.1, 17.999.999)`. NuGet then refuses to install the package on a later Umbraco version, including its pre-releases. `[17.6.0, 18.0.0)` would still allow pre-releases such as `18.0.0-rc1`.
+- Each branch limits its Umbraco dependency to its own version, for example `[18.4.0, 18.999.999)`. NuGet then refuses to install the package on a later Umbraco version, including its pre-releases. `[18.4.0, 19.0.0)` would still allow pre-releases such as `19.0.0-rc1`.
 - Each branch has a test site that runs the latest release of its Umbraco version.
 
-Umbraco 18 changed how the Management API generates its OpenAPI documents. A build for 17 with Management API endpoints does not run on 18. To keep the version-specific code small, keep the Management API code in one folder.
+Umbraco 18 generates the Management API's OpenAPI documents with `Microsoft.AspNetCore.OpenApi`, where Umbraco 17 uses Swashbuckle. A build for 17 with Management API endpoints does not run on 18. To keep the version-specific code small, keep the Management API code in one folder.
 
 ## Code rules
 
