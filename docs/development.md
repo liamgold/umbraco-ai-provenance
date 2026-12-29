@@ -93,18 +93,14 @@ The non-interactive `/run` endpoint skips write tools by default, so use the Cop
 
 ## Umbraco versions and branches
 
-- `main` targets **Umbraco 17**, the current Long Term Support (LTS) version.
-- The package's Umbraco dependency is `[17.8.1, 17.999.999)`. NuGet then refuses to install it on Umbraco 18 or later, including 18 pre-releases. `[17.6.0, 18.0.0)` would still allow pre-releases such as `18.0.0-rc1`.
-- The test site runs the latest Umbraco 17 release.
+Each supported Umbraco version has its own branch, and changes merge up from the oldest version to the newest. [branching.md](branching.md) explains the branches, the merge-up steps and how to release.
 
-Umbraco 18 changed how the Management API generates its OpenAPI documents. A build for 17 with Management API endpoints does not run on 18. When work on 18 support starts:
+- `main` holds the newest supported Umbraco version. Each older supported version has a `vN/main` branch, such as `v17/main`. This includes short-term versions such as Umbraco 18.
+- Package versions follow the Umbraco version: `17.x` supports Umbraco 17, `18.x` supports Umbraco 18.
+- Each branch limits its Umbraco dependency to its own version, for example `[17.8.1, 17.999.999)`. NuGet then refuses to install the package on a later Umbraco version, including its pre-releases. `[17.6.0, 18.0.0)` would still allow pre-releases such as `18.0.0-rc1`.
+- Each branch has a test site that runs the latest release of its Umbraco version.
 
-1. Create `v17/main` from `main`. It receives fixes for the Umbraco 17 version.
-2. Upgrade `main` to the new Umbraco version.
-
-Short-term Umbraco versions do not get their own branches. Package versions follow the Umbraco version: `17.x` supports Umbraco 17, `18.x` supports Umbraco 18.
-
-To keep the version-specific code small, keep the Management API code in one folder.
+Umbraco 18 changed how the Management API generates its OpenAPI documents. A build for 17 with Management API endpoints does not run on 18. To keep the version-specific code small, keep the Management API code in one folder.
 
 ## Code rules
 

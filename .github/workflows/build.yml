@@ -1,12 +1,12 @@
 name: Build and test
 
-# Runs on every pull request and every push to main: builds the backoffice extension and the solution,
-# runs the tests, and packs both packages so a broken package shows up before a release.
+# Runs on every pull request and every push to main or a version branch such as v17/main. It builds the backoffice
+# extension and the solution, runs the tests, and packs both packages so a broken package shows up before a release.
 
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'v*/main']
 
 jobs:
   build:
