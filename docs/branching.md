@@ -4,7 +4,7 @@ This guide explains which branch holds which Umbraco version, how a change reach
 
 The package follows the model that Umbraco CMS uses: one branch per supported Umbraco version, and changes merge **up** from the oldest version to the newest.
 
-> The version branches are created with the Umbraco 18 and 19 work ([#8](https://github.com/liamgold/umbraco-ai-provenance/issues/8), [#9](https://github.com/liamgold/umbraco-ai-provenance/issues/9)). Until that work is merged, `main` holds the Umbraco 17 code.
+> Umbraco 19 support is in progress ([#9](https://github.com/liamgold/umbraco-ai-provenance/issues/9)). Until that work is merged, `main` holds the Umbraco 17 code.
 
 ## Branches
 
@@ -66,7 +66,9 @@ Most conflicts are in files that differ between versions on purpose. In those fi
 | `src/Directory.Packages.props` | The target's Umbraco and Umbraco.AI versions |
 | `src/Umbraco.Community.AIProvenance/Api/` | The target's Management API code. Port the incoming change to it |
 | `src/Umbraco.Community.AIProvenance.TestSite` | The target's Umbraco version and settings |
-| `AGENTS.md` | The target's Umbraco.AI branch and docs version |
+| `src/Umbraco.Community.AIProvenance/Client/package.json`, `package-lock.json` and `src/api/` | The target's `@umbraco-cms/backoffice` version and generated client. Regenerate the client if the API changed |
+| The test site's `uSync/vN` folder | The target's folder. uSync names it after the Umbraco version, so apply a schema change from `uSync/v17` to `uSync/v18` by hand |
+| `AGENTS.md`, `docs/design.md` (Umbraco versions) and `docs/discovery.md` | The target's Umbraco.AI branch, versions and findings |
 | The supported versions in `.github/README.md` and `docs/README_nuget*.md` | The target's versions |
 
 If a change does not apply to the newer version at all, still merge it up. Resolve the merge so the target's code stays as it was. Git then records the change as merged, and it does not come back.
