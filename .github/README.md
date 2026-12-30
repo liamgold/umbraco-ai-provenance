@@ -164,7 +164,7 @@ For the Copilot, the add-on only marks a value that was saved as the AI wrote it
 - Rich text is compared on its text, so formatting changes don't stop a match.
 - A proposal waits up to one hour for the save. A site restart in between forgets it.
 - Only `set_value` is covered. Adding, removing or moving blocks with the Copilot isn't marked.
-- The add-on reads the Copilot's `set_value` tool, which belongs to Umbraco.AI. It was tested with `Umbraco.AI.Agent.Copilot` 17.2.1.
+- The add-on reads the Copilot's `set_value` tool, which belongs to Umbraco.AI. It was tested with `Umbraco.AI.Agent.Copilot` 18.2.5.
 
 Prompt suggestions that an editor applies, from a property action or the rich text toolbar, aren't marked yet. Editors mark these properties themselves. See [#2](https://github.com/liamgold/umbraco-ai-provenance/issues/2).
 
