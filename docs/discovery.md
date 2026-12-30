@@ -197,7 +197,10 @@ These findings come from the move to Umbraco 19, on 29 Dec 2026. The sources are
 - **Upgrade.** The test site's Umbraco 18 database upgraded unattended. The package's tables and marks needed no migration. uSync 19 writes to `uSync/v19`.
 - **Tests.** All 85 automated tests pass. Marking a property, the Info view list and removing a mark work in the Umbraco 19 backoffice.
 - **Clean install.** Both packages were packed and installed from a local feed into a new Umbraco 19.0.0 site. The package migration ran, the OpenAPI document appeared, and the backoffice files were served. The site resolved `Microsoft.AspNetCore.OpenApi` 11.0.1, the version the package references.
-- **Not tested on 19:** a Copilot run with a real model.
+- **Copilot run with a real model.** On 30 Dec 2026, the Copilot (`Umbraco.AI.Agent.Copilot` 19.0.2, model `gpt-5.1` on Microsoft Foundry) rewrote a property with one `set_value` call. After the editor saved, the property was marked AI modified, with the source `UmbracoAI`, the provider `microsoft-foundry` and the model `gpt-5.1`. After publishing, the website label and the Delivery API endpoints showed the mark.
+- **Editor marking.** Marking and removing a mark worked on an invariant page and on a page with culture variants and blocks.
+- **Published package.** `19.0.0-beta.1` from nuget.org installs and runs on a new Umbraco 19.0.0 site.
+- **The connection test can pass with a rejected key.** In Umbraco.AI 19.2.0, **Test Connection** on a Microsoft Foundry connection reported success when Azure rejected the API key with a 401. The site log shows the 401. Check the log, or the model list in a profile, when setting up the test site.
 
 ## Community feedback
 
