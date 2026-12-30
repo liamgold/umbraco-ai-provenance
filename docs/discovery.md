@@ -183,7 +183,8 @@ These findings come from the move to Umbraco 18, on 29 Dec 2026. The sources are
 - **Tests.** All 85 automated tests pass without changes. Marking a property, the Info view list and removing a mark work in the Umbraco 18 backoffice.
 - **Clean install.** Both packages were packed and installed from a local feed into a new Umbraco 18.4.0 site. The package migration ran, the OpenAPI document appeared, and the backoffice files were served. The site resolved `Microsoft.AspNetCore.OpenApi` 10.0.14, the version the package references.
 - **The Copilot's `set_value` tool.** Its definition is the same on Umbraco.AI's `v17/main` and `v18/main` branches ([`manifests.ts`](https://github.com/umbraco/Umbraco.AI/blob/v18/main/Umbraco.AI.Agent.Copilot/src/Umbraco.AI.Agent.Copilot/Client/src/copilot/tools/entity/manifests.ts), [`set-value.api.ts`](https://github.com/umbraco/Umbraco.AI/blob/v18/main/Umbraco.AI.Agent.Copilot/src/Umbraco.AI.Agent.Copilot/Client/src/copilot/tools/entity/set-value.api.ts), compared on 29 Dec 2026). The tool name and the `path`, `value`, `culture` and `segment` arguments that the add-on reads did not change.
-- **Not tested on 18:** a Copilot run with a real model. The integration tests simulate the agent run.
+- **Copilot run with a real model.** On 30 Dec 2026, the Copilot (`Umbraco.AI.Agent.Copilot` 18.2.5, model `gpt-5.1` on Microsoft Foundry) rewrote a property with one `set_value` call. After the editor saved, the property was marked AI modified, with the source `UmbracoAI`, the provider `microsoft-foundry` and the model `gpt-5.1`. After publishing, the website label and the Delivery API endpoints showed the mark.
+- **Published package.** `18.0.0-beta.1` from nuget.org installs and runs on a new Umbraco 18.4.0 site.
 
 ## Umbraco 19
 
